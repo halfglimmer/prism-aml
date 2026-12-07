@@ -4,6 +4,7 @@ import org.neo4j.driver.Driver;
 import org.neo4j.driver.Record;
 import org.neo4j.driver.SessionConfig;
 import org.neo4j.driver.TransactionCallback;
+import org.neo4j.driver.TransactionConfig;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
@@ -24,6 +25,12 @@ public class GraphStore {
     public <T> T read(TransactionCallback<T> query) {
         try (var session = driver.session(database)) {
             return session.executeRead(query);
+        }
+    }
+
+    public <T> T read(TransactionCallback<T> query, TransactionConfig configuration) {
+        try (var session = driver.session(database)) {
+            return session.executeRead(query, configuration);
         }
     }
 

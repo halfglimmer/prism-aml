@@ -61,7 +61,7 @@ public class AuditLogAspect {
             jdbc.update("""
                     INSERT INTO sys_audit_log (log_type, user_id, username, action, http_method, request_path,
                                                client_ip, success, detail_json)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, (SELECT id FROM sys_user WHERE id = ?), ?, ?, ?, ?, ?, ?, ?)
                     """, failure == null ? "OPERATION" : "EXCEPTION", profile == null ? null : profile.userId(),
                     profile == null ? null : profile.username(), action, request == null ? null : request.getMethod(),
                     request == null ? null : truncate(request.getRequestURI(), 512),
