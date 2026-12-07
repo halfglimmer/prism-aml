@@ -1,6 +1,10 @@
-# 默认忽略所有文件，按需跟踪源码、构建配置和项目文档。
+# 默认忽略所有文件，仅跟踪构建和启动项目必需的文件。
 *
 !/.gitignore
+
+# 文档、截图和集成测试仅保存在本地。
+/docs/
+/backend/src/test/
 
 # 后端 Maven 配置、应用源码和运行配置
 !/backend/
@@ -15,10 +19,6 @@
 !/backend/src/main/java/com/prism/aml/**/*.java
 !/backend/src/main/resources/
 !/backend/src/main/resources/application.yml
-!/backend/src/test/
-!/backend/src/test/java/
-!/backend/src/test/java/**/
-!/backend/src/test/java/**/*.java
 
 # 前端源码与依赖锁定，构建输出、依赖和本地环境保持默认忽略
 !/frontend/
@@ -34,19 +34,6 @@
 !/frontend/src/**/*.ts
 !/frontend/src/**/*.vue
 !/frontend/src/**/*.css
-
-# 蓝图、接口契约、使用指南和经过选取的验收证据
-!/docs/
-!/docs/*.md
-!/docs/api/
-!/docs/api/*.md
-!/docs/frontend/
-!/docs/frontend/*.md
-!/docs/testing/
-!/docs/testing/*.md
-!/docs/testing/screenshots/
-!/docs/testing/screenshots/wave-3/
-!/docs/testing/screenshots/wave-3/*.png
 
 # 双库容器、初始化脚本和环境变量模板
 !/docker-env/
