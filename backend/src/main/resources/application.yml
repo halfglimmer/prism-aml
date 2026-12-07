@@ -1,0 +1,41 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: prism-aml
+  config:
+    import:
+      - "optional:file:../docker-env/.env[.properties]"
+      - "optional:file:./docker-env/.env[.properties]"
+  datasource:
+    url: "jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:prism_aml}?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true"
+    username: ${MYSQL_USER:prism_aml}
+    password: ${MYSQL_PASSWORD}
+  sql:
+    init:
+      mode: never
+  neo4j:
+    uri: "${NEO4J_URI:bolt://127.0.0.1:${NEO4J_BOLT_PORT:7687}}"
+    authentication:
+      username: ${NEO4J_USERNAME:neo4j}
+      password: ${NEO4J_PASSWORD}
+  data:
+    neo4j:
+      database: ${NEO4J_DATABASE:neo4j}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+prism:
+  security:
+    cors-allowed-origins: ${PRISM_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+    jwt:
+      secret: ${PRISM_JWT_SECRET}
+      access-ttl: ${PRISM_JWT_ACCESS_TTL:15m}
+      refresh-ttl: ${PRISM_JWT_REFRESH_TTL:7d}

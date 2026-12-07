@@ -1,0 +1,32 @@
+# 默认忽略所有文件，只允许提交构建与启动所需的文件。
+*
+!/.gitignore
+
+# 后端 Maven 配置、应用源码和运行配置
+!/backend/
+!/backend/pom.xml
+!/backend/src/
+!/backend/src/main/
+!/backend/src/main/java/
+!/backend/src/main/java/com/
+!/backend/src/main/java/com/prism/
+!/backend/src/main/java/com/prism/aml/
+!/backend/src/main/java/com/prism/aml/**/
+!/backend/src/main/java/com/prism/aml/**/*.java
+!/backend/src/main/resources/
+!/backend/src/main/resources/application.yml
+
+# 双库容器、初始化脚本和环境变量模板
+!/docker-env/
+!/docker-env/docker-compose.yml
+!/docker-env/.env.example
+!/docker-env/mysql/
+!/docker-env/mysql/conf/
+!/docker-env/mysql/conf/my.cnf
+!/docker-env/mysql/init/
+!/docker-env/mysql/init/01_init_mysql.sql
+!/docker-env/neo4j/
+!/docker-env/neo4j/init/
+!/docker-env/neo4j/init/01_constraints.cypher
+!/docker-env/neo4j/plugins/
+!/docker-env/neo4j/plugins/.gitkeep
