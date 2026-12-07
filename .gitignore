@@ -15,6 +15,10 @@
 !/backend/src/main/java/com/prism/aml/**/*.java
 !/backend/src/main/resources/
 !/backend/src/main/resources/application.yml
+!/backend/src/test/
+!/backend/src/test/java/
+!/backend/src/test/java/**/
+!/backend/src/test/java/**/*.java
 
 # 双库容器、初始化脚本和环境变量模板
 !/docker-env/

@@ -16,6 +16,10 @@ spring:
     url: "jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:prism_aml}?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true"
     username: ${MYSQL_USER:prism_aml}
     password: ${MYSQL_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   sql:
     init:
       mode: never
