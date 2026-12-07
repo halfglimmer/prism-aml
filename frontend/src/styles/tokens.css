@@ -1,0 +1,59 @@
+:root {
+  font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --mono: "JetBrains Mono", Consolas, "SFMono-Regular", monospace;
+  --high: #F43F5E;
+  --medium: #F59E0B;
+  --low: #10B981;
+  --top-height: 56px;
+  --rail-width: 64px;
+  --inspector-width: 440px;
+}
+
+:root[data-theme="dark"] {
+  --canvas: #070B14;
+  --panel: #0F172A;
+  --shell: #0B111E;
+  --field: #0B1425;
+  --raised: #131F33;
+  --border: rgba(148, 163, 184, .16);
+  --grid: rgba(139, 174, 224, .16);
+  --text: #E7EFFD;
+  --muted: #94A7C3;
+  --subtle: #7286A3;
+  --accent: #38BDF8;
+  --accent-wash: rgba(56, 189, 248, .12);
+  --shadow: 0 16px 48px rgba(0, 0, 0, .32);
+}
+
+:root[data-theme="light"] {
+  --canvas: #F8FAFC;
+  --panel: #FFFFFF;
+  --shell: #FFFFFF;
+  --field: #F5F8FC;
+  --raised: #F0F5FA;
+  --border: #E2E8F0;
+  --grid: rgba(55, 96, 140, .2);
+  --text: #132139;
+  --muted: #48617B;
+  --subtle: #57728E;
+  --accent: #0284C7;
+  --accent-wash: rgba(2, 132, 199, .09);
+  --shadow: 0 16px 48px rgba(25, 55, 87, .13);
+}
+
+:root[data-theme] {
+  --el-color-primary: var(--accent);
+  --el-bg-color: var(--panel);
+  --el-bg-color-overlay: var(--panel);
+  --el-bg-color-page: var(--canvas);
+  --el-fill-color-blank: var(--field);
+  --el-fill-color-light: var(--raised);
+  --el-border-color: var(--border);
+  --el-border-color-light: var(--border);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--muted);
+  --el-text-color-placeholder: var(--subtle);
+  --el-mask-color: rgba(4, 10, 20, .56);
+}

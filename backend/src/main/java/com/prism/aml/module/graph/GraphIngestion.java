@@ -91,6 +91,10 @@ public class GraphIngestion {
         });
     }
 
+    public boolean hasWallets() {
+        return graph.read(tx -> tx.run("MATCH (w:Wallet) RETURN w LIMIT 1").hasNext());
+    }
+
     public void writeBatch(String batchId, List<Transfer> transfers, List<Bridge> bridges,
                            Map<String, List<String>> labels, Map<String, TagState> tagStates) {
         Map<String, Set<String>> chains = new LinkedHashMap<>();

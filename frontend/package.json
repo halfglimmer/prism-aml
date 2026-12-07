@@ -1,0 +1,31 @@
+{
+  "name": "prism-aml-frontend",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@antv/g6": "^4.8.24",
+    "@stomp/stompjs": "^7.1.0",
+    "axios": "^1.12.0",
+    "echarts": "^6.1.0",
+    "element-plus": "^2.11.0",
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^3.0.3",
+    "sockjs-client": "^1.6.1",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/sockjs-client": "^1.5.4",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0",
+    "vue-tsc": "^3.4.1"
+  }
+}

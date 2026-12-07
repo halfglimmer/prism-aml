@@ -59,6 +59,14 @@ public class EtlService {
     }
 
     public ImportResult simulate(Integer noiseCount, List<Typology> typologies, long actor) {
+        return simulate(noiseCount, typologies, actor, false);
+    }
+
+    public ImportResult simulateEmptyDemo(long actor) {
+        return simulate(null, null, actor, true);
+    }
+
+    private ImportResult simulate(Integer noiseCount, List<Typology> typologies, long actor, boolean requireEmpty) {
         UUID namespace = UUID.randomUUID();
         int count = noiseCount == null ? 300 : noiseCount;
         List<Typology> selected = typologies == null ? Arrays.asList(Typology.values())
@@ -67,9 +75,14 @@ public class EtlService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "仿真批次必须至少包含一笔交易");
         }
         var simulation = simulator.generate(namespace, count, selected);
-        return writeLock.execute(() -> persist(batchNumber(namespace), null, "SIMULATION",
-                new Input(simulation.transfers().size(), simulation.transfers(), List.of()), simulation.bridges(),
-                simulation.labels(), simulation.seedAddresses(), actor));
+        return writeLock.execute(() -> {
+            if (requireEmpty && graph.hasWallets()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "仅可在空图谱中初始化演示数据");
+            }
+            return persist(batchNumber(namespace), null, "SIMULATION",
+                    new Input(simulation.transfers().size(), simulation.transfers(), List.of()), simulation.bridges(),
+                    simulation.labels(), simulation.seedAddresses(), actor);
+        });
     }
 
     public ImportResult upload(MultipartFile file, long actor) {

@@ -1,4 +1,4 @@
-# 默认忽略所有文件，只允许提交构建与启动所需的文件。
+# 默认忽略所有文件，按需跟踪源码、构建配置和项目文档。
 *
 !/.gitignore
 
@@ -19,6 +19,34 @@
 !/backend/src/test/java/
 !/backend/src/test/java/**/
 !/backend/src/test/java/**/*.java
+
+# 前端源码与依赖锁定，构建输出、依赖和本地环境保持默认忽略
+!/frontend/
+!/frontend/package.json
+!/frontend/package-lock.json
+!/frontend/index.html
+!/frontend/tsconfig.json
+!/frontend/vite.config.ts
+!/frontend/public/
+!/frontend/public/favicon.svg
+!/frontend/src/
+!/frontend/src/**/
+!/frontend/src/**/*.ts
+!/frontend/src/**/*.vue
+!/frontend/src/**/*.css
+
+# 蓝图、接口契约、使用指南和经过选取的验收证据
+!/docs/
+!/docs/*.md
+!/docs/api/
+!/docs/api/*.md
+!/docs/frontend/
+!/docs/frontend/*.md
+!/docs/testing/
+!/docs/testing/*.md
+!/docs/testing/screenshots/
+!/docs/testing/screenshots/wave-3/
+!/docs/testing/screenshots/wave-3/*.png
 
 # 双库容器、初始化脚本和环境变量模板
 !/docker-env/

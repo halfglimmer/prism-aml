@@ -1,0 +1,20 @@
+import { request } from './http'
+import type { Alert, Annotation, AnnotationInput, CaseHit, DemoProgress, Disposition, Dossier, ExpandBody, Expansion, Granularity, Page, Profile, Radar, Reports, SearchResults, Stats } from './models'
+
+export const profile = () => request<Profile>({ url: '/api/auth/me' })
+export const radar = (signal?: AbortSignal) => request<Radar>({ url: '/api/analytics/radar', signal })
+export const reports = (granularity: Granularity, signal?: AbortSignal) => request<Reports>({ url: '/api/analytics/reports', params: { granularity }, signal })
+export const graphStats = () => request<Stats>({ url: '/api/graph/stats' })
+export const expand = (data: ExpandBody, signal?: AbortSignal) => request<Expansion>({ url: '/api/graph/expand', method: 'POST', data, signal })
+export const dossier = (address: string, signal?: AbortSignal) => request<Dossier>({ url: '/api/graph/dossier/' + encodeURIComponent(address), signal })
+export const annotate = (data: AnnotationInput) => request<Annotation>({ url: '/api/graph/annotations', method: 'POST', data })
+export const deleteAnnotation = (id: number) => request<null>({ url: '/api/graph/annotations/' + id, method: 'DELETE' })
+export const omni = (q: string, signal?: AbortSignal) => request<SearchResults>({ url: '/api/omni/search', params: { q }, signal })
+export const alerts = (params: { page?: number; size?: number; walletAddress?: string; typology?: string; startTime?: string; endTime?: string } = {}, signal?: AbortSignal) => request<Page<Alert>>({ url: '/api/alerts', params, signal })
+export const alertDetails = (id: number, signal?: AbortSignal) => request<Alert>({ url: '/api/alerts/' + id, signal })
+export const disposeAlert = (id: number, status: Disposition, comment?: string) => request<Alert>({ url: '/api/alerts/' + id + '/dispose', method: 'POST', data: { status, comment } })
+export const cases = (q?: string) => request<Page<CaseHit & { id: number; summary: string | null; leadAddress: string | null }>>({ url: '/api/cases', params: { q, size: 12 } })
+export const rules = () => request<Page<{ id: number; ruleCode: string; ruleName: string; priority: number; enabled: boolean; weight: number }>>({ url: '/api/rules', params: { size: 20 } })
+export const batches = () => request<Page<{ batchId: string; sourceType: string; status: string; createdAt: string; qualityReport: { successCount: number; totalCount: number } }>>({ url: '/api/etl/batches', params: { size: 12 } })
+export const demoStatus = () => request<DemoProgress>({ url: '/api/demo/initialize' })
+export const demoStep = (step: 'SIMULATE' | 'ALGORITHMS' | 'DETECT') => request<DemoProgress>({ url: '/api/demo/initialize/' + step, method: 'POST', timeout: 90_000 })
